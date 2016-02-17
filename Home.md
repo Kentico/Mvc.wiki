@@ -1,0 +1,1 @@
+The Mvc repository contains a sample web application [Dancing Goat](../tree/master/src/DancingGoat) that demonstrates features related to [MVC development](https://docs.kentico.com/display/K9/Developing+MVC+applications) support. To see how we built the _Dancing goat_ demo site, navigate to the [How it works](how-it-works) page. We hope it helps you when building your projects.
