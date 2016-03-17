@@ -1,8 +1,10 @@
 The MVC demo site, [Dancing Goat](../tree/master/src/DancingGoat), is built to showcase the usage of Kentico features when developing your MVC applications. Below you can find the reasoning behind some of the decisions made when building the Dancing Goat demo site.
 
 ## Contents
-1. <a href="#architecture">Architecture</a>
-1. <a href="#data-storage">Data storage</a>
+1. [Architecture](#architecture)
+1. [Data storage](#data-storage)
+1. [Repositories](#repositories)
+1. [Dependency injection](#dependency-injection)
 
 ## Architecture
 The ASP.NET MVC development model in Kentico 9 is based on a completely different approach when compared to developing websites using the [Portal engine](https://docs.kentico.com/display/K9/Developing+websites+using+the+Portal+engine). The ASP.NET MVC application runs separately from Kentico and represents the presentation layer of your site. Kentico application represents the administration interface for content. Both applications connect to the same SQL database and use Kentico API calls when asking for data from the database.
@@ -49,3 +51,20 @@ Content tree structure defined in the Pages application doesn't correspond with 
 Since the data storage is managed by Pages, attachments are stored in page type fields. The Kentico API for field attachments has been improved and is strongly typed. Page attachments can be displayed in a _View_ by using the following code:
 
 `<img src="@Url.Kentico().Attachment(Model.Fields.Teaser)" />`
+
+## Repositories
+The Dancing Goat demo site contains the [Repositories](../tree/master/src/DancingGoat/Repositories) folder, which consists of repository interfaces (e.g. _IAboutUsRepository.cs_) and their implementations (e.g. _KenticoAboutUsRepository.cs_). This repository pattern helps create a level of abstraction for the data the MVC application works with. Its purpose is to reduce the complexity and expose only a limited set of methods required in the demo site. With such design, the demo site can communicate with the Kentico database by using a simple interface.
+
+### What are the advantages of the repository pattern?
+* It provides a concrete data interface for the MVC application.
+* Writing unit tests for controllers is much easier. You are able to swap the default repository implementation with a fake repository implementation, which does not communicate with a database.
+* You can use automated data caching for all repositories with the cooperation of the DI container (see [Dependency Injection](#dependency-injection) below) using its _InterfaceInterceptors_ feature.
+
+## Dependency injection
+During the creation of the Dancing Goat demo site, there were two main criteria for the MVC application. It needed to be **decoupled** and **easily testable**. This means that the MVC application has to consist of components that are autonomous and unaware of one another, which in turn makes them easier to unit test. The [dependency injection](http://martinfowler.com/articles/injection.html) (DI) design pattern, as an implementation of the Inversion of Control (IoC) pattern, is used in the MVC application in order to meet the requirements.
+
+### Which DI container is used?
+The MVC application uses the [Autofac DI/IoC container](https://github.com/autofac/Autofac) for Microsoft .NET. Following are some of the reasons for its choice:
+* It has a clean and simple core that can be easily extended.
+* It contains a sufficient set of features for the purpose of the demo.
+* It did well in performance tests.
