@@ -70,3 +70,5 @@ The MVC application uses the [Autofac DI/IoC container](https://github.com/autof
 * It has a clean and simple core that can be easily extended.
 * It contains a sufficient set of features for the purpose of the demo.
 * It did well in performance tests.
+
+![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/Mvc/wiki/How-Dancing-Goat-web-application-works?pixel)
